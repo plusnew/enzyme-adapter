@@ -375,7 +375,7 @@ describe('testing both renderers with:', () => {
   });
 
   describe('forEach()', () => {
-    it('basic test', () => {
+    it('visits each node with its index and allows chaining', () => {
       getMountFunction((mount) => {
         const MainComponent = component(
           'Component',
@@ -387,7 +387,14 @@ describe('testing both renderers with:', () => {
         );
 
         const wrapper = mount(<MainComponent />);
-        expect(wrapper).toBe(wrapper);
+        const visited: string[] = [];
+        const spans = wrapper.find('span').forEach((node, index) => {
+          visited.push(`${index}:${node.prop('class')}`);
+        });
+
+        expect(visited).toEqual(['0:bar', '1:baz']);
+        expect(spans.length).toBe(2);
+        expect(spans.first().prop('class')).toBe('bar');
       });
     });
   });

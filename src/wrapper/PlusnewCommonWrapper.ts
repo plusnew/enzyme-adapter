@@ -81,7 +81,7 @@ abstract class PlusnewCommonWrapper {
     return new this.WrapperClass(this.wrapper.first.apply(this.wrapper, arguments));
   }
 
-  public forEach(_fn: any): this {
+  public forEach(_fn: (node: this, index: number) => void): this {
     return new this.WrapperClass(this.wrapper.forEach.apply(this.wrapper, arguments));
   }
 
